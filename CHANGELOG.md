@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an diesem Addon werden in dieser Datei dokumentiert.
 
+## [3.2.3] - 2026-12-10
+
+### Fixed
+- Konfigurations-Zusammenfassung unter dem Feld (nur für Admins im Backend): Werte wurden mehrfach maskiert – aus „Datum & Uhrzeit“ wurde sichtbar „Datum &amp;amp; Uhrzeit“. `rex_i18n::msg()` maskiert den fertigen Text bereits; Werte werden jetzt unmaskiert übergeben, der Typname unmaskiert gelesen.
+
 ## [3.2.2] - 2026-11-11
 
 ### Fixed
