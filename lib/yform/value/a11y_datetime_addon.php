@@ -261,7 +261,8 @@ class rex_yform_value_a11y_datetime_addon extends rex_yform_value_abstract
         $pickerType = (string) $this->getElement('picker_type');
 
         return [
-            'type' => rex_i18n::msg(self::PICKER_TYPES[$pickerType] ?? self::PICKER_TYPES['date']),
+            // unmaskiert: das Template maskiert die Zusammenfassung genau einmal (rex_i18n::msg)
+            'type' => rex_i18n::rawMsg(self::PICKER_TYPES[$pickerType] ?? self::PICKER_TYPES['date']),
             'minuteIncrement' => (string) max(1, (int) $this->getElement('minute_increment')),
             'locale' => trim((string) $this->getElement('locale')) ?: 'de',
             'calendarTitle' => trim((string) $this->getElement('calendar_title')),

@@ -20,21 +20,22 @@ if (isset($this->params['warning_messages'][$this->getId()]) && !$this->params['
 // Die Konfigurationszusammenfassung (Typ, Minuten-Schritt, Locale …) ist eine Hilfe beim Einrichten
 // des Feldes – nur für Admins im Backend; Redakteure sehen nur den Hinweistext des Feldes.
 if (rex::isBackend() && rex::getUser()?->isAdmin()) {
+    // rex_i18n::msg() maskiert den fertigen Text samt eingesetzter Werte – Werte daher unmaskiert übergeben
     $summaryBits = [];
     if ('' !== (string) ($configSummary['type'] ?? '')) {
-        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_type', rex_escape((string) $configSummary['type']));
+        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_type', (string) $configSummary['type']);
     }
     if ('' !== (string) ($configSummary['minuteIncrement'] ?? '')) {
-        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_minute_increment', rex_escape((string) $configSummary['minuteIncrement']));
+        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_minute_increment', (string) $configSummary['minuteIncrement']);
     }
     if ('' !== (string) ($configSummary['locale'] ?? '')) {
-        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_locale', rex_escape((string) $configSummary['locale']));
+        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_locale', (string) $configSummary['locale']);
     }
     if ('' !== (string) ($configSummary['calendarTitle'] ?? '')) {
-        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_calendar_title', rex_escape((string) $configSummary['calendarTitle']));
+        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_calendar_title', (string) $configSummary['calendarTitle']);
     }
     if ('' !== (string) ($configSummary['disableCallback'] ?? '')) {
-        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_disable_callback', rex_escape((string) $configSummary['disableCallback']));
+        $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_disable_callback', (string) $configSummary['disableCallback']);
     }
     if ('' !== (string) ($configSummary['expertJson'] ?? '')) {
         $summaryBits[] = rex_i18n::msg('a11y_datetime_yform_summary_expert_json');
